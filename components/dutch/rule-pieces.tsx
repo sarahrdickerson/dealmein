@@ -95,7 +95,7 @@ export function Ending({
   return (
     <p className={large ? "text-lg" : "text-base"}>
       {howToCall(rules)} Everyone else gets one more turn, then the lowest total
-      wins.
+      wins. If the person who called ties for lowest, the other player wins.
     </p>
   )
 }

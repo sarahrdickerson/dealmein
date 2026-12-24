@@ -306,13 +306,14 @@ const QUESTIONS: QuestionSource<DutchRules>[] = [
   {
     id: "wrong-call",
     question: "What if the person who called doesn’t have the lowest total?",
-    answer: "They just don’t win. Whoever has the lowest total does.",
+    answer: "They don’t win. Whoever has the lowest total does.",
     varies: true,
   },
   {
     id: "tie",
     question: "What if two players tie for the lowest total?",
-    answer: "They share the win.",
+    answer:
+      "If one of them called Dutch, the other player wins. If neither did, they share the win.",
     varies: true,
   },
   {
