@@ -48,12 +48,21 @@ export function GamePage() {
           </Link>
           <div className="grid grid-cols-2 gap-2">
             <Link
+              href={dutchHref("/explain", rules)}
+              className={cn(buttonVariants({ variant: "outline" }), big)}
+            >
+              Explain it
+            </Link>
+            <Link
               href={dutchHref("/practice", rules)}
               className={cn(buttonVariants({ variant: "outline" }), big)}
             >
               Practice round
             </Link>
-            <CheatSheetCode href={dutchHref("/sheet", rules)} className={big} />
+            <CheatSheetCode
+              href={dutchHref("/sheet", rules)}
+              className={cn(big, "col-span-2")}
+            />
           </div>
         </div>
       </header>

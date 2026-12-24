@@ -39,6 +39,12 @@ export function CheatSheet() {
         <Ending rules={rules} />
       </Section>
       <Link
+        href={dutchHref("/explain", rules)}
+        className={cn(buttonVariants(), "h-11")}
+      >
+        New to this? Explain it
+      </Link>
+      <Link
         href={dutchHref("", rules)}
         className={cn(buttonVariants({ variant: "outline" }), "h-11")}
       >

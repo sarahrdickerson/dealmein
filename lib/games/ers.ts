@@ -142,7 +142,7 @@ export const rulesFromQuery = (query: string) =>
   })
 
 export function ersHref(
-  path: "" | "/table" | "/practice" | "/sheet",
+  path: "" | "/table" | "/explain" | "/practice" | "/sheet",
   rules: ErsRules
 ) {
   const query = rulesToQuery(rules)

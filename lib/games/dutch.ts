@@ -34,7 +34,7 @@ export const rulesFromQuery = (query: string) =>
   readRules(query, STARTING_RULES, { penalty: PENALTY_CHOICES })
 
 export function dutchHref(
-  path: "" | "/table" | "/practice" | "/sheet",
+  path: "" | "/table" | "/explain" | "/practice" | "/sheet",
   rules: DutchRules
 ) {
   const query = rulesToQuery(rules)
@@ -73,8 +73,7 @@ export const cardValues = (
   rules: DutchRules
 ): { label: string; points: string }[] => [
   { label: "Ace", points: "−1" },
-  { label: "10", points: "0" },
-  ...(rules.redKings ? [{ label: "Red King", points: "0" }] : []),
+  { label: rules.redKings ? "10, red King" : "10", points: "0" },
   { label: "2 to 9", points: "2–9" },
   { label: "Jack", points: "11" },
   { label: "Queen", points: "12" },

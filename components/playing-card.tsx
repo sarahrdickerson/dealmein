@@ -81,16 +81,9 @@ function CardBack() {
         stroke="var(--playing-card-edge)"
         strokeWidth="1.5"
       />
-      <rect
-        x="6"
-        y="6"
-        width="48"
-        height="72"
-        rx="3.5"
-        fill="var(--playing-card-red)"
-      />
+      <rect x="6" y="6" width="48" height="72" rx="4" fill="var(--primary)" />
       <path
-        d="M30 16l16 26-16 26-16-26zM30 29l8 13-8 13-8-13z"
+        d="M30 24l11 18-11 18-11-18z"
         fill="none"
         stroke="var(--playing-card)"
         strokeWidth="2"
@@ -190,6 +183,24 @@ export function CardPile({
           transform={`translate(${MARGIN + index * STEP_X} ${top + index * STEP_Y}) rotate(${TILTS[index % TILTS.length]} 30 42)`}
         >
           <CardFace face={face} faded={between.includes(index)} />
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+/** A face-down stack, such as a player's own cards or the draw pile. */
+export function CardStack({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 72 96"
+      role="img"
+      aria-label="A stack of face-down cards"
+      className={cn("h-24 w-auto max-w-full", className)}
+    >
+      {[0, 1, 2, 3].map((layer) => (
+        <g key={layer} transform={`translate(${layer * 4} ${12 - layer * 4})`}>
+          <CardBack />
         </g>
       ))}
     </svg>

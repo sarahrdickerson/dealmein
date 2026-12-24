@@ -46,12 +46,21 @@ export function GamePage() {
           </Link>
           <div className="grid grid-cols-2 gap-2">
             <Link
+              href={ersHref("/explain", rules)}
+              className={cn(buttonVariants({ variant: "outline" }), big)}
+            >
+              Explain it
+            </Link>
+            <Link
               href={ersHref("/practice", rules)}
               className={cn(buttonVariants({ variant: "outline" }), big)}
             >
               Practice round
             </Link>
-            <CheatSheetCode href={ersHref("/sheet", rules)} className={big} />
+            <CheatSheetCode
+              href={ersHref("/sheet", rules)}
+              className={cn(big, "col-span-2")}
+            />
           </div>
         </div>
       </header>
