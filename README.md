@@ -1,21 +1,25 @@
-# Next.js template
+# Deal Me In
 
-This is a Next.js template with shadcn/ui.
+A phone-first companion for the card table. It teaches a game, settles house rules, and stays out of the way while people play.
 
-## Adding components
-
-To add components to your app, run the following command:
+Built with Next.js, shadcn/ui and Tailwind. There is no database yet.
 
 ```bash
-npx shadcn@latest add button
+npm install
+npm run dev
 ```
 
-This will place the ui components in the `components` directory.
+## Egyptian Rat Screw
 
-## Using components
+| Page | What it does |
+| --- | --- |
+| `/games/ers` | How to play, house rules and rules search |
+| `/games/ers/table` | The table card: tonight's rules in large type, with an optional win count |
+| `/games/ers/practice` | Guided practice round with real cards |
+| `/games/ers/sheet` | Cheat sheet that players open by scanning a code |
 
-To use the components in your app, import them as follows:
+House rules travel in the web address, and only what differs from the standard game is written there. Players and wins are saved on the phone.
 
-```tsx
-import { Button } from "@/components/ui/button";
-```
+The rules, practice steps and answers are in `lib/games/ers.ts`.
+
+To rename the app, change `lib/site.ts`.

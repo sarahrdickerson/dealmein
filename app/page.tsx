@@ -1,19 +1,35 @@
-import { Button } from "@/components/ui/button"
+import Link from "next/link"
+
+import { Screen } from "@/components/ers/rule-pieces"
+import { CardRow } from "@/components/playing-card"
+import { SLAPS } from "@/lib/games/ers"
+import { APP_NAME } from "@/lib/site"
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <Screen className="pt-12">
+      <header className="flex flex-col gap-2">
+        <h1 className="text-3xl font-bold tracking-tight">{APP_NAME}</h1>
+        <p className="text-lg text-muted-foreground">
+          Learn a game, agree on your house rules, and put the phone down.
+        </p>
+      </header>
+      <Link
+        href="/games/ers"
+        className="flex flex-col gap-5 rounded-3xl bg-card p-5 text-card-foreground ring-1 ring-border transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring"
+      >
+        <CardRow
+          cards={SLAPS[1].example}
+          between={SLAPS[1].between}
+          cardClassName="w-16"
+        />
+        <span className="flex flex-col gap-1">
+          <span className="text-xl font-semibold">Egyptian Rat Screw</span>
+          <span className="text-muted-foreground">
+            2 to 6 players, one deck. Fast hands win.
+          </span>
+        </span>
+      </Link>
+    </Screen>
   )
 }

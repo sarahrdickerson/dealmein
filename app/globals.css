@@ -48,6 +48,11 @@
 }
 
 :root {
+    /* Playing cards look like real cards, so they keep these in dark mode. */
+    --playing-card: oklch(0.995 0.002 95);
+    --playing-card-edge: oklch(0.82 0.005 286);
+    --playing-card-red: oklch(0.55 0.21 25);
+    --playing-card-black: oklch(0.2 0.01 286);
     --background: oklch(1 0 0);
     --foreground: oklch(0.141 0.005 285.823);
     --card: oklch(1 0 0);
