@@ -1,21 +1,15 @@
 "use client"
 
+import { RuleChoice, RuleSwitch } from "@/components/game/rule-fields"
 import { changeRules } from "@/components/ers/use-rules"
 import { CardPile } from "@/components/playing-card"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
-  Field,
-  FieldContent,
   FieldDescription,
   FieldGroup,
-  FieldLabel,
   FieldLegend,
   FieldSet,
-  FieldTitle,
 } from "@/components/ui/field"
-import { Switch } from "@/components/ui/switch"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import {
   PENALTY_CHOICES,
   rulesFromQuery,
@@ -25,52 +19,10 @@ import {
   TIME_LIMIT_CHOICES,
   type ErsRules,
 } from "@/lib/games/ers"
-import { useSavedErs } from "@/lib/games/ers-storage"
-
-function Choice({
-  label,
-  description,
-  changed,
-  options,
-  value,
-  onChange,
-}: {
-  label: string
-  description: string
-  changed: boolean
-  options: { value: number; label: string }[]
-  value: number
-  onChange: (value: number) => void
-}) {
-  return (
-    <Field>
-      <FieldTitle>
-        {label}
-        {changed && <Badge>Changed</Badge>}
-      </FieldTitle>
-      <FieldDescription>{description}</FieldDescription>
-      <ToggleGroup
-        aria-label={label}
-        variant="outline"
-        value={[String(value)]}
-        onValueChange={([next]) => next !== undefined && onChange(Number(next))}
-      >
-        {options.map((option) => (
-          <ToggleGroupItem
-            key={option.value}
-            value={String(option.value)}
-            className="h-11 flex-1"
-          >
-            {option.label}
-          </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
-    </Field>
-  )
-}
+import { useSavedGame } from "@/lib/games/saved-game"
 
 export function HouseRules({ rules }: { rules: ErsRules }) {
-  const saved = useSavedErs().rules
+  const saved = useSavedGame("ers").rules
   const current = rulesToQuery(rules)
   const set = (change: Partial<ErsRules>) =>
     changeRules({ ...rules, ...change })
@@ -94,32 +46,28 @@ export function HouseRules({ rules }: { rules: ErsRules }) {
         </FieldDescription>
         <FieldGroup>
           {SLAPS.map((slap) => (
-            <Field key={slap.id} orientation="horizontal">
-              <FieldContent>
-                <FieldLabel htmlFor={`slap-${slap.id}`}>
-                  {slap.name}
-                  {changed(slap.id) && <Badge>Changed</Badge>}
-                </FieldLabel>
-                <FieldDescription>{slap.description}</FieldDescription>
-                <CardPile
-                  cards={slap.example}
-                  between={slap.between}
-                  className="h-20"
-                />
-              </FieldContent>
-              <Switch
-                id={`slap-${slap.id}`}
-                checked={rules[slap.id]}
-                onCheckedChange={(checked) => set({ [slap.id]: checked })}
+            <RuleSwitch
+              key={slap.id}
+              id={`slap-${slap.id}`}
+              label={slap.name}
+              description={slap.description}
+              changed={changed(slap.id)}
+              checked={rules[slap.id]}
+              onChange={(checked) => set({ [slap.id]: checked })}
+            >
+              <CardPile
+                cards={slap.example}
+                between={slap.between}
+                className="h-20"
               />
-            </Field>
+            </RuleSwitch>
           ))}
         </FieldGroup>
       </FieldSet>
       <FieldSet>
         <FieldLegend>Everything else</FieldLegend>
         <FieldGroup>
-          <Choice
+          <RuleChoice
             label="Wrong slap"
             description="Cards you put under the pile"
             changed={changed("penalty")}
@@ -130,7 +78,7 @@ export function HouseRules({ rules }: { rules: ErsRules }) {
             value={rules.penalty}
             onChange={(penalty) => set({ penalty })}
           />
-          <Choice
+          <RuleChoice
             label="Time limit"
             description="Most cards wins when it’s up. There’s no timer in the app, so watch the clock."
             changed={changed("timeLimit")}
@@ -141,22 +89,14 @@ export function HouseRules({ rules }: { rules: ErsRules }) {
             value={rules.timeLimit}
             onChange={(timeLimit) => set({ timeLimit })}
           />
-          <Field orientation="horizontal">
-            <FieldContent>
-              <FieldLabel htmlFor="slap-back-in">
-                Slapping back in
-                {changed("slapBackIn") && <Badge>Changed</Badge>}
-              </FieldLabel>
-              <FieldDescription>
-                Players with no cards can slap to rejoin
-              </FieldDescription>
-            </FieldContent>
-            <Switch
-              id="slap-back-in"
-              checked={rules.slapBackIn}
-              onCheckedChange={(slapBackIn) => set({ slapBackIn })}
-            />
-          </Field>
+          <RuleSwitch
+            id="slap-back-in"
+            label="Slapping back in"
+            description="Players with no cards can slap to rejoin"
+            changed={changed("slapBackIn")}
+            checked={rules.slapBackIn}
+            onChange={(slapBackIn) => set({ slapBackIn })}
+          />
         </FieldGroup>
       </FieldSet>
       {current && (

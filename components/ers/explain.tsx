@@ -5,9 +5,9 @@ import { ArrowRightIcon } from "lucide-react"
 import { useRules } from "@/components/ers/use-rules"
 import { CardPile, CardStack, PlayingCard } from "@/components/playing-card"
 import { Explain, type ExplainStep } from "@/components/game/explain"
+import { cards } from "@/lib/games/cards"
 import {
   activeSlaps,
-  cards,
   ersHref,
   HIGH_CARDS,
   type ErsRules,

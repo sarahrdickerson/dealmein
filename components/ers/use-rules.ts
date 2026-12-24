@@ -8,7 +8,7 @@ import {
   rulesToQuery,
   type ErsRules,
 } from "@/lib/games/ers"
-import { saveErs } from "@/lib/games/ers-storage"
+import { saveGame } from "@/lib/games/saved-game"
 
 /** The house rules in the web address. */
 export function useRules() {
@@ -17,5 +17,5 @@ export function useRules() {
 
 export function changeRules(rules: ErsRules) {
   window.history.replaceState(null, "", ersHref("", rules))
-  saveErs({ rules: rulesToQuery(rules) })
+  saveGame("ers", { rules: rulesToQuery(rules) })
 }

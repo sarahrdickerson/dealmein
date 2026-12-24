@@ -3,25 +3,15 @@
  * everything on screen that depends on those options.
  */
 
-export type Rank =
-  | "A"
-  | "2"
-  | "3"
-  | "4"
-  | "5"
-  | "6"
-  | "7"
-  | "8"
-  | "9"
-  | "10"
-  | "J"
-  | "Q"
-  | "K"
-  | "Joker"
-
-export type Suit = "spades" | "hearts" | "diamonds" | "clubs"
-
-export type PlayingCardFace = { rank: Rank; suit: Suit }
+import {
+  card,
+  cards,
+  cardsToPull,
+  type PlayingCardFace,
+  type Rank,
+} from "./cards"
+import { resolveQuestions, type QuestionSource } from "./questions"
+import { readRules, writeRules } from "./rules-query"
 
 export type SlapId =
   | "doubles"
@@ -51,8 +41,6 @@ export type Slap = {
   /** Positions in `example` of cards that are only there to separate the others. */
   between?: number[]
 }
-
-const card = (rank: Rank, suit: Suit): PlayingCardFace => ({ rank, suit })
 
 export const SLAPS: Slap[] = [
   {
@@ -144,47 +132,14 @@ export const STANDARD_RULES: ErsRules = {
 export const activeSlaps = (rules: ErsRules) =>
   SLAPS.filter((slap) => rules[slap.id])
 
-export const cards = (count: number) =>
-  count === 1 ? "1 card" : `${count} cards`
+export const rulesToQuery = (rules: ErsRules) =>
+  writeRules(rules, STANDARD_RULES)
 
-/* Rules travel in the web address, and only what differs from standard is
-   written, so the plain address always means the standard game. */
-
-export function rulesToQuery(rules: ErsRules): string {
-  const params = new URLSearchParams()
-  for (const key of Object.keys(STANDARD_RULES) as (keyof ErsRules)[]) {
-    if (rules[key] !== STANDARD_RULES[key])
-      params.set(key, String(Number(rules[key])))
-  }
-  return params.toString()
-}
-
-export function rulesFromQuery(query: string | URLSearchParams): ErsRules {
-  const params = new URLSearchParams(query)
-  const flag = (key: SlapId | "slapBackIn") => {
-    const value = params.get(key)
-    return value === "1" ? true : value === "0" ? false : STANDARD_RULES[key]
-  }
-  const choice = (key: "penalty" | "timeLimit", allowed: number[]) => {
-    const value = params.get(key)
-    return value !== null && allowed.map(String).includes(value)
-      ? Number(value)
-      : STANDARD_RULES[key]
-  }
-  return {
-    doubles: flag("doubles"),
-    sandwich: flag("sandwich"),
-    topBottom: flag("topBottom"),
-    marriage: flag("marriage"),
-    tens: flag("tens"),
-    run: flag("run"),
-    sixNine: flag("sixNine"),
-    jokers: flag("jokers"),
-    slapBackIn: flag("slapBackIn"),
-    penalty: choice("penalty", PENALTY_CHOICES),
-    timeLimit: choice("timeLimit", TIME_LIMIT_CHOICES),
-  }
-}
+export const rulesFromQuery = (query: string) =>
+  readRules(query, STANDARD_RULES, {
+    penalty: PENALTY_CHOICES,
+    timeLimit: TIME_LIMIT_CHOICES,
+  })
 
 export function ersHref(
   path: "" | "/table" | "/explain" | "/practice" | "/sheet",
@@ -203,34 +158,6 @@ export type PracticeStep = {
   attempt?: string
   cards: PlayingCardFace[]
   between?: number[]
-}
-
-const RANK_ORDER: Rank[] = [
-  "A",
-  "2",
-  "3",
-  "4",
-  "5",
-  "6",
-  "7",
-  "8",
-  "9",
-  "10",
-  "J",
-  "Q",
-  "K",
-  "Joker",
-]
-
-/** The fewest cards that cover every step, since cards are reused between them. */
-export function cardsToPull(steps: PracticeStep[]): PlayingCardFace[] {
-  const pulled = new Map<string, PlayingCardFace>()
-  for (const face of steps.flatMap((step) => step.cards)) {
-    pulled.set(`${face.rank}-${face.suit}`, face)
-  }
-  return [...pulled.values()].sort(
-    (a, b) => RANK_ORDER.indexOf(a.rank) - RANK_ORDER.indexOf(b.rank)
-  )
 }
 
 export function practiceSteps(rules: ErsRules): PracticeStep[] {
@@ -275,7 +202,7 @@ export function practiceSteps(rules: ErsRules): PracticeStep[] {
       title: "Set up",
       lay: `${rules.jokers ? "Add the Jokers to the deck, then take" : "Take"} out these cards and keep them by you. Deal everyone five practice cards, face down, from the rest.`,
       attempt: "Nobody looks at their cards, in practice or in the real game.",
-      cards: cardsToPull(tries),
+      cards: cardsToPull(tries.flatMap((step) => step.cards)),
     },
     ...tries,
     {
@@ -288,24 +215,7 @@ export function practiceSteps(rules: ErsRules): PracticeStep[] {
   ]
 }
 
-export type Question = {
-  id: string
-  question: string
-  answer: string
-  /** Set only when the group’s rules give a different answer. */
-  standardAnswer?: string
-  /** True where groups commonly disagree and there is no setting for it. */
-  varies?: boolean
-}
-
-type QuestionSource = {
-  id: string
-  question: string
-  answer: string | ((rules: ErsRules) => string)
-  varies?: boolean
-}
-
-const QUESTIONS: QuestionSource[] = [
+const QUESTIONS: QuestionSource<ErsRules>[] = [
   {
     id: "which-slaps",
     question: "Which slaps count?",
@@ -399,15 +309,5 @@ const QUESTIONS: QuestionSource[] = [
   },
 ]
 
-export function questions(rules: ErsRules): Question[] {
-  return QUESTIONS.map(({ answer, ...rest }) => {
-    if (typeof answer === "string") return { ...rest, answer }
-    const ours = answer(rules)
-    const standard = answer(STANDARD_RULES)
-    return {
-      ...rest,
-      answer: ours,
-      standardAnswer: ours === standard ? undefined : standard,
-    }
-  })
-}
+export const questions = (rules: ErsRules) =>
+  resolveQuestions(QUESTIONS, rules, STANDARD_RULES)

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
 
-import { PracticeRound } from "@/components/ers/practice-round"
+import { ErsPractice } from "@/components/ers/practice"
 
 export const metadata: Metadata = {
   title: "ERS practice round",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <Suspense>
-      <PracticeRound />
+      <ErsPractice />
     </Suspense>
   )
 }

@@ -3,13 +3,14 @@
 import { ArrowLeftIcon } from "lucide-react"
 import Link from "next/link"
 
-import { CheatSheetCode } from "@/components/ers/cheat-sheet-code"
+import { CheatSheetCode } from "@/components/game/cheat-sheet-code"
 import { HouseRules } from "@/components/ers/house-rules"
-import { HighCards, Screen, Section } from "@/components/ers/rule-pieces"
-import { SettleIt } from "@/components/ers/settle-it"
+import { HighCards } from "@/components/ers/rule-pieces"
+import { SettleIt } from "@/components/game/settle-it"
+import { Screen, Section } from "@/components/game/screen"
 import { useRules } from "@/components/ers/use-rules"
 import { buttonVariants } from "@/components/ui/button"
-import { ersHref } from "@/lib/games/ers"
+import { ersHref, questions } from "@/lib/games/ers"
 import { cn } from "@/lib/utils"
 
 const big = "h-12 text-base"
@@ -56,7 +57,10 @@ export function GamePage() {
             >
               Practice round
             </Link>
-            <CheatSheetCode rules={rules} className={cn(big, "col-span-2")} />
+            <CheatSheetCode
+              href={ersHref("/sheet", rules)}
+              className={cn(big, "col-span-2")}
+            />
           </div>
         </div>
       </header>
@@ -92,7 +96,11 @@ export function GamePage() {
       </Section>
 
       <Section title="Settle it">
-        <SettleIt rules={rules} />
+        <SettleIt
+          questions={questions(rules)}
+          placeholder="Try “same time” or “no cards”"
+          standardLabel="Standard rule"
+        />
       </Section>
     </Screen>
   )

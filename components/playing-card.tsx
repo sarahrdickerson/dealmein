@@ -1,4 +1,4 @@
-import type { PlayingCardFace, Suit } from "@/lib/games/ers"
+import type { PlayingCardFace, Suit } from "@/lib/games/cards"
 import { cn } from "@/lib/utils"
 
 const SUIT_PATHS: Record<Suit, string> = {
@@ -68,6 +68,30 @@ function CardFace({ face, faded }: { face: PlayingCardFace; faded?: boolean }) {
   )
 }
 
+function CardBack() {
+  return (
+    <>
+      <rect
+        x="0.75"
+        y="0.75"
+        width="58.5"
+        height="82.5"
+        rx="7"
+        fill="var(--playing-card)"
+        stroke="var(--playing-card-edge)"
+        strokeWidth="1.5"
+      />
+      <rect x="6" y="6" width="48" height="72" rx="4" fill="var(--primary)" />
+      <path
+        d="M30 24l11 18-11 18-11-18z"
+        fill="none"
+        stroke="var(--playing-card)"
+        strokeWidth="2"
+      />
+    </>
+  )
+}
+
 export function PlayingCard({
   face,
   className,
@@ -83,6 +107,34 @@ export function PlayingCard({
       className={cn("w-12 shrink-0", className)}
     >
       <CardFace face={face} />
+    </svg>
+  )
+}
+
+const HAND_GAP = 8
+
+/** Cards side by side in front of a player. A null is a face-down card. */
+export function CardRow({
+  cards,
+  className,
+}: {
+  cards: (PlayingCardFace | null)[]
+  className?: string
+}) {
+  return (
+    <svg
+      viewBox={`0 0 ${cards.length * (60 + HAND_GAP) - HAND_GAP} 84`}
+      role="img"
+      aria-label={`In front of a player: ${cards
+        .map((face) => (face ? cardName(face) : "a face-down card"))
+        .join(", ")}`}
+      className={cn("h-24 w-auto max-w-full self-start", className)}
+    >
+      {cards.map((face, index) => (
+        <g key={index} transform={`translate(${index * (60 + HAND_GAP)} 0)`}>
+          {face ? <CardFace face={face} /> : <CardBack />}
+        </g>
+      ))}
     </svg>
   )
 }
@@ -148,30 +200,7 @@ export function CardStack({ className }: { className?: string }) {
     >
       {[0, 1, 2, 3].map((layer) => (
         <g key={layer} transform={`translate(${layer * 4} ${12 - layer * 4})`}>
-          <rect
-            x="0.75"
-            y="0.75"
-            width="58.5"
-            height="82.5"
-            rx="7"
-            fill="var(--playing-card)"
-            stroke="var(--playing-card-edge)"
-            strokeWidth="1.5"
-          />
-          <rect
-            x="6"
-            y="6"
-            width="48"
-            height="72"
-            rx="4"
-            fill="var(--primary)"
-          />
-          <path
-            d="M30 24l11 18-11 18-11-18z"
-            fill="none"
-            stroke="var(--playing-card)"
-            strokeWidth="2"
-          />
+          <CardBack />
         </g>
       ))}
     </svg>
