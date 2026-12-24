@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-import { Screen } from "@/components/ers/rule-pieces"
+import { Screen } from "@/components/game/screen"
 import { CardPile } from "@/components/playing-card"
 import { SLAPS } from "@/lib/games/ers"
 import { APP_NAME } from "@/lib/site"

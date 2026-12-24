@@ -3,20 +3,16 @@
 import { GavelIcon, GraduationCapIcon, XIcon } from "lucide-react"
 import Link from "next/link"
 
-import { CheatSheetCode } from "@/components/ers/cheat-sheet-code"
-import {
-  HighCards,
-  OtherRules,
-  Screen,
-  SlapGrid,
-} from "@/components/ers/rule-pieces"
-import { SettleIt } from "@/components/ers/settle-it"
-import { TableDialog } from "@/components/ers/table-dialog"
+import { CheatSheetCode } from "@/components/game/cheat-sheet-code"
+import { HighCards, OtherRules, SlapGrid } from "@/components/ers/rule-pieces"
+import { SettleIt } from "@/components/game/settle-it"
+import { TableDialog } from "@/components/game/table-dialog"
+import { Screen } from "@/components/game/screen"
 import { useRules } from "@/components/ers/use-rules"
-import { Winner } from "@/components/ers/winner"
+import { Winner } from "@/components/game/winner"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { useWakeLock } from "@/hooks/use-wake-lock"
-import { ersHref } from "@/lib/games/ers"
+import { ersHref, questions } from "@/lib/games/ers"
 import { cn } from "@/lib/utils"
 
 export function TableCard() {
@@ -54,9 +50,13 @@ export function TableCard() {
           }
           title="Settle it"
         >
-          <SettleIt rules={rules} />
+          <SettleIt
+            questions={questions(rules)}
+            placeholder="Try “same time” or “no cards”"
+            standardLabel="Standard rule"
+          />
         </TableDialog>
-        <CheatSheetCode rules={rules} className="h-12" />
+        <CheatSheetCode href={ersHref("/sheet", rules)} className="h-12" />
         <Link
           href={ersHref("/practice", rules)}
           className={cn(buttonVariants({ variant: "outline" }), "h-12")}
@@ -64,7 +64,7 @@ export function TableCard() {
           <GraduationCapIcon data-icon="inline-start" />
           Practice
         </Link>
-        <Winner className="h-12" />
+        <Winner game="ers" className="h-12" />
       </footer>
     </Screen>
   )

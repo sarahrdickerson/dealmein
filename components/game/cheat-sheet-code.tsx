@@ -4,9 +4,8 @@ import { QrCodeIcon } from "lucide-react"
 import Link from "next/link"
 import { QRCodeSVG } from "qrcode.react"
 
-import { TableDialog } from "@/components/ers/table-dialog"
+import { TableDialog } from "@/components/game/table-dialog"
 import { Button, buttonVariants } from "@/components/ui/button"
-import { ersHref, type ErsRules } from "@/lib/games/ers"
 
 /** Rendered only once the dialog opens, so the page address is available. */
 function Code({ href }: { href: string }) {
@@ -24,13 +23,13 @@ function Code({ href }: { href: string }) {
 }
 
 export function CheatSheetCode({
-  rules,
+  href,
   className,
 }: {
-  rules: ErsRules
+  /** The cheat sheet’s address, with the house rules in it. */
+  href: string
   className?: string
 }) {
-  const href = ersHref("/sheet", rules)
   return (
     <TableDialog
       trigger={

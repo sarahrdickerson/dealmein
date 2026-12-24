@@ -7,13 +7,13 @@ import { Button } from "@/components/ui/button"
 import { DialogClose } from "@/components/ui/dialog"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { TableDialog } from "@/components/ers/table-dialog"
-import { saveErs, useSavedErs } from "@/lib/games/ers-storage"
+import { TableDialog } from "@/components/game/table-dialog"
+import { saveGame, useSavedGame, type GameId } from "@/lib/games/saved-game"
 
 const games = (wins: number) => (wins === 1 ? "1 win" : `${wins} wins`)
 
-function WinnerPicker() {
-  const { players } = useSavedErs()
+function WinnerPicker({ game }: { game: GameId }) {
+  const { players } = useSavedGame(game)
   const [name, setName] = useState("")
   const [winner, setWinner] = useState<string>()
 
@@ -24,13 +24,13 @@ function WinnerPicker() {
       (player) => player.name.toLowerCase() === added.toLowerCase()
     )
     if (added && !taken) {
-      saveErs({ players: [...players, { name: added, wins: 0 }] })
+      saveGame(game, { players: [...players, { name: added, wins: 0 }] })
     }
     setName("")
   }
 
   function changeWins(who: string, by: number) {
-    saveErs({
+    saveGame(game, {
       players: players.map((player) =>
         player.name === who ? { ...player, wins: player.wins + by } : player
       ),
@@ -116,7 +116,7 @@ function WinnerPicker() {
         <Button
           variant="ghost"
           className="h-11"
-          onClick={() => saveErs({ players: [] })}
+          onClick={() => saveGame(game, { players: [] })}
         >
           Clear players and wins
         </Button>
@@ -125,7 +125,13 @@ function WinnerPicker() {
   )
 }
 
-export function Winner({ className }: { className?: string }) {
+export function Winner({
+  game,
+  className,
+}: {
+  game: GameId
+  className?: string
+}) {
   return (
     <TableDialog
       trigger={
@@ -137,7 +143,7 @@ export function Winner({ className }: { className?: string }) {
       title="Who won?"
       description="Only if you want to keep count. It’s saved on this phone."
     >
-      <WinnerPicker />
+      <WinnerPicker game={game} />
     </TableDialog>
   )
 }

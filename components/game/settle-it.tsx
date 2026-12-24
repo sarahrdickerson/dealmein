@@ -8,7 +8,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group"
-import { questions, type ErsRules } from "@/lib/games/ers"
+import type { Question } from "@/lib/games/questions"
 
 const words = (text: string) =>
   text
@@ -23,10 +23,19 @@ const FILLER = new Set(
   )
 )
 
-export function SettleIt({ rules }: { rules: ErsRules }) {
+export function SettleIt({
+  questions,
+  placeholder,
+  standardLabel,
+}: {
+  questions: Question[]
+  placeholder: string
+  /** Comes before the answer that the group’s own rules replaced. */
+  standardLabel: string
+}) {
   const [search, setSearch] = useState("")
   const wanted = words(search).filter((word) => !FILLER.has(word))
-  const found = questions(rules).filter(({ question, answer }) => {
+  const found = questions.filter(({ question, answer }) => {
     const text = words(`${question} ${answer}`)
     return wanted.every((word) => text.some((other) => other.startsWith(word)))
   })
@@ -37,7 +46,7 @@ export function SettleIt({ rules }: { rules: ErsRules }) {
         <InputGroupInput
           type="search"
           aria-label="Search the rules"
-          placeholder="Try “same time” or “no cards”"
+          placeholder={placeholder}
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
@@ -53,7 +62,7 @@ export function SettleIt({ rules }: { rules: ErsRules }) {
               <p>{item.answer}</p>
               {item.standardAnswer && (
                 <p className="text-sm text-muted-foreground">
-                  Standard rule: {item.standardAnswer}
+                  {standardLabel}: {item.standardAnswer}
                 </p>
               )}
               {item.varies && (

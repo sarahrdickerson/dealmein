@@ -2,12 +2,8 @@
 
 import Link from "next/link"
 
-import {
-  HighCards,
-  OtherRules,
-  Screen,
-  SlapGrid,
-} from "@/components/ers/rule-pieces"
+import { HighCards, OtherRules, SlapGrid } from "@/components/ers/rule-pieces"
+import { Screen } from "@/components/game/screen"
 import { useRules } from "@/components/ers/use-rules"
 import { buttonVariants } from "@/components/ui/button"
 import { ersHref } from "@/lib/games/ers"

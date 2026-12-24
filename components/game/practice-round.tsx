@@ -4,19 +4,35 @@ import { XIcon } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
 
-import { CheatSheetCode } from "@/components/ers/cheat-sheet-code"
-import { Screen } from "@/components/ers/rule-pieces"
-import { useRules } from "@/components/ers/use-rules"
-import { CardPile, PlayingCard } from "@/components/playing-card"
+import { CheatSheetCode } from "@/components/game/cheat-sheet-code"
+import { Screen } from "@/components/game/screen"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { useWakeLock } from "@/hooks/use-wake-lock"
-import { ersHref, practiceSteps } from "@/lib/games/ers"
 import { cn } from "@/lib/utils"
 
-export function PracticeRound() {
-  const rules = useRules()
-  const steps = practiceSteps(rules)
+export type PracticeScreen = {
+  id: string
+  title: string
+  /** What the person leading does with the cards. */
+  lay: string
+  /** What everyone else tries. */
+  attempt?: string
+  picture?: React.ReactNode
+}
+
+/** The first step is always setting up, and the last leads into a real game. */
+export function PracticeRound({
+  steps,
+  gameHref,
+  tableHref,
+  sheetHref,
+}: {
+  steps: PracticeScreen[]
+  gameHref: string
+  tableHref: string
+  sheetHref: string
+}) {
   const [index, setIndex] = useState(0)
   const step = steps[index]
   const last = index === steps.length - 1
@@ -30,7 +46,7 @@ export function PracticeRound() {
             Practice, step {index + 1} of {steps.length}
           </p>
           <Link
-            href={ersHref("", rules)}
+            href={gameHref}
             aria-label="Leave the practice round"
             className={cn(
               buttonVariants({ variant: "ghost", size: "icon" }),
@@ -49,25 +65,7 @@ export function PracticeRound() {
 
       <div className="flex flex-col gap-6" aria-live="polite">
         <h1 className="text-3xl font-bold tracking-tight">{step.title}</h1>
-        {index === 0 ? (
-          <div className="flex flex-wrap gap-2">
-            {step.cards.map((face) => (
-              <PlayingCard
-                key={`${face.rank}-${face.suit}`}
-                face={face}
-                className="w-14"
-              />
-            ))}
-          </div>
-        ) : (
-          step.cards.length > 0 && (
-            <CardPile
-              cards={step.cards}
-              between={step.between}
-              className="h-44"
-            />
-          )
-        )}
+        {step.picture}
         <p className="text-xl">{step.lay}</p>
         {step.attempt && <p className="text-xl">{step.attempt}</p>}
         {index === 0 && (
@@ -79,7 +77,7 @@ export function PracticeRound() {
       </div>
 
       <footer className="mt-auto flex flex-col gap-2">
-        {index === 0 && <CheatSheetCode rules={rules} className="h-12" />}
+        {index === 0 && <CheatSheetCode href={sheetHref} className="h-12" />}
         <div className="grid grid-cols-2 gap-2">
           <Button
             variant="outline"
@@ -90,10 +88,7 @@ export function PracticeRound() {
             Back
           </Button>
           {last ? (
-            <Link
-              href={ersHref("/table", rules)}
-              className={cn(buttonVariants(), "h-12")}
-            >
+            <Link href={tableHref} className={cn(buttonVariants(), "h-12")}>
               Start playing
             </Link>
           ) : (
