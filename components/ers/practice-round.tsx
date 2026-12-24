@@ -7,7 +7,7 @@ import { useState } from "react"
 import { CheatSheetCode } from "@/components/ers/cheat-sheet-code"
 import { Screen } from "@/components/ers/rule-pieces"
 import { useRules } from "@/components/ers/use-rules"
-import { CardRow, PlayingCard } from "@/components/playing-card"
+import { CardPile, PlayingCard } from "@/components/playing-card"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { useWakeLock } from "@/hooks/use-wake-lock"
@@ -61,10 +61,10 @@ export function PracticeRound() {
           </div>
         ) : (
           step.cards.length > 0 && (
-            <CardRow
+            <CardPile
               cards={step.cards}
               between={step.between}
-              cardClassName="w-20"
+              className="h-44"
             />
           )
         )}

@@ -58,7 +58,7 @@ export const SLAPS: Slap[] = [
   {
     id: "doubles",
     name: "Doubles",
-    description: "Two cards of the same rank in a row",
+    description: "Two of the same rank, one right on top of the other",
     example: [card("7", "spades"), card("7", "hearts")],
   },
   {
@@ -83,7 +83,7 @@ export const SLAPS: Slap[] = [
   {
     id: "marriage",
     name: "Marriage",
-    description: "A King and Queen next to each other",
+    description: "A King on a Queen, or a Queen on a King",
     example: [card("Q", "hearts"), card("K", "spades")],
   },
   {
@@ -106,7 +106,7 @@ export const SLAPS: Slap[] = [
   {
     id: "sixNine",
     name: "Six and nine",
-    description: "A 6 and a 9 next to each other",
+    description: "A 6 on a 9, or a 9 on a 6",
     example: [card("6", "clubs"), card("9", "diamonds")],
   },
   {
@@ -240,7 +240,7 @@ export function practiceSteps(rules: ErsRules): PracticeStep[] {
     lay: `${index === 0 ? "Lay" : "Clear the pile, then lay"} ${
       slap.example.length === 1
         ? "this card face up in the middle."
-        : "these face up in the middle, one at a time, from left to right."
+        : "these face up in one pile, each on top of the last."
     }`,
     attempt:
       index === 0

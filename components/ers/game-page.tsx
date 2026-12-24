@@ -61,8 +61,9 @@ export function GamePage() {
             Deal out the whole deck, face down. Nobody looks at their cards.
           </li>
           <li>
-            Starting left of the dealer, take turns flipping your top card onto
-            the pile. Flip it away from you, so everyone sees it at once.
+            Starting left of the dealer, take turns flipping your top card face
+            up on top of the pile. Flip it away from you, so everyone sees it at
+            once.
           </li>
           <li>
             If you flip a Jack, Queen, King or Ace, the next player has a few

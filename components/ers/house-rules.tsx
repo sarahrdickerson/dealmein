@@ -1,7 +1,7 @@
 "use client"
 
 import { changeRules } from "@/components/ers/use-rules"
-import { SlapPicture } from "@/components/ers/rule-pieces"
+import { CardPile } from "@/components/playing-card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -89,6 +89,9 @@ export function HouseRules({ rules }: { rules: ErsRules }) {
       )}
       <FieldSet>
         <FieldLegend>Which slaps count?</FieldLegend>
+        <FieldDescription>
+          Pictures show the pile, newest card on top.
+        </FieldDescription>
         <FieldGroup>
           {SLAPS.map((slap) => (
             <Field key={slap.id} orientation="horizontal">
@@ -98,7 +101,11 @@ export function HouseRules({ rules }: { rules: ErsRules }) {
                   {changed(slap.id) && <Badge>Changed</Badge>}
                 </FieldLabel>
                 <FieldDescription>{slap.description}</FieldDescription>
-                <SlapPicture slap={slap} className="w-8" />
+                <CardPile
+                  cards={slap.example}
+                  between={slap.between}
+                  className="h-20"
+                />
               </FieldContent>
               <Switch
                 id={`slap-${slap.id}`}

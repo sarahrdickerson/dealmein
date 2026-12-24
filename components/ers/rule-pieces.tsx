@@ -1,28 +1,6 @@
-import { CardRow } from "@/components/playing-card"
-import {
-  activeSlaps,
-  cards,
-  HIGH_CARDS,
-  type ErsRules,
-  type Slap,
-} from "@/lib/games/ers"
+import { CardPile } from "@/components/playing-card"
+import { activeSlaps, cards, HIGH_CARDS, type ErsRules } from "@/lib/games/ers"
 import { cn } from "@/lib/utils"
-
-export function SlapPicture({
-  slap,
-  className,
-}: {
-  slap: Slap
-  className?: string
-}) {
-  return (
-    <CardRow
-      cards={slap.example}
-      between={slap.between}
-      cardClassName={cn("w-10", className)}
-    />
-  )
-}
 
 export function SlapGrid({
   rules,
@@ -40,26 +18,37 @@ export function SlapGrid({
     )
   }
   return (
-    <ul className="grid grid-cols-2 gap-x-4 gap-y-6 landscape:sm:grid-cols-3">
-      {slaps.map((slap) => (
-        <li key={slap.id} className="flex flex-col gap-2">
-          <SlapPicture
-            slap={slap}
-            className={
-              large && slaps.length <= 4 && slap.example.length < 4
-                ? "w-13"
-                : "w-10"
-            }
-          />
-          <div>
-            <p className={cn("font-semibold", large ? "text-xl" : "text-base")}>
-              {slap.name}
-            </p>
-            <p className="text-sm text-muted-foreground">{slap.description}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
+    <div className="flex flex-col gap-4">
+      <p className="text-sm text-muted-foreground">
+        Pictures show the pile, newest card on top.
+      </p>
+      <ul
+        className={cn(
+          "grid gap-x-4 gap-y-6 landscape:sm:grid-cols-3",
+          slaps.length === 3 ? "grid-cols-3" : "grid-cols-2"
+        )}
+      >
+        {slaps.map((slap) => (
+          <li key={slap.id} className="flex flex-col gap-2">
+            <CardPile
+              cards={slap.example}
+              between={slap.between}
+              className={large && slaps.length <= 2 ? "h-28" : "h-24"}
+            />
+            <div>
+              <p
+                className={cn("font-semibold", large ? "text-lg" : "text-base")}
+              >
+                {slap.name}
+              </p>
+              <p className="text-sm text-muted-foreground">
+                {slap.description}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 

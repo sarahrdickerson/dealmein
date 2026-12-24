@@ -24,13 +24,8 @@ export function cardName({ rank, suit }: PlayingCardFace) {
   return rank === "Joker" ? "Joker" : `${names[rank] ?? rank} of ${suit}`
 }
 
-export function PlayingCard({
-  face,
-  className,
-}: {
-  face: PlayingCardFace
-  className?: string
-}) {
+/** The card itself, drawn 60 by 84 so it can stand alone or sit in a pile. */
+function CardFace({ face, faded }: { face: PlayingCardFace; faded?: boolean }) {
   const joker = face.rank === "Joker"
   const color =
     joker || face.suit === "hearts" || face.suit === "diamonds"
@@ -38,12 +33,7 @@ export function PlayingCard({
       : "var(--playing-card-black)"
 
   return (
-    <svg
-      viewBox="0 0 60 84"
-      role="img"
-      aria-label={cardName(face)}
-      className={cn("w-12 min-w-0", className)}
-    >
+    <>
       <rect
         x="0.75"
         y="0.75"
@@ -54,7 +44,7 @@ export function PlayingCard({
         stroke="var(--playing-card-edge)"
         strokeWidth="1.5"
       />
-      <g fill={color}>
+      <g fill={color} opacity={faded ? 0.45 : 1}>
         <text
           x={joker ? 30 : 7}
           y={joker ? 24 : 30}
@@ -74,36 +64,75 @@ export function PlayingCard({
           }
         />
       </g>
+    </>
+  )
+}
+
+export function PlayingCard({
+  face,
+  className,
+}: {
+  face: PlayingCardFace
+  className?: string
+}) {
+  return (
+    <svg
+      viewBox="0 0 60 84"
+      role="img"
+      aria-label={cardName(face)}
+      className={cn("w-12 shrink-0", className)}
+    >
+      <CardFace face={face} />
     </svg>
   )
 }
 
-/** Cards in the order they were laid. Cards that only sit between are lowered. */
-export function CardRow({
+const STEP_X = 27
+const STEP_Y = 7
+const MARGIN = 5
+const TILTS = [-4, 3, -2, 4]
+
+/**
+ * Cards played on top of each other, first card at the bottom. Each one is
+ * shifted just enough to leave the rank below it readable. Cards that only
+ * separate the matching ones are faded.
+ *
+ * Size it by height, so cards are the same size in every pile.
+ */
+export function CardPile({
   cards,
   between = [],
   className,
-  cardClassName,
 }: {
   cards: PlayingCardFace[]
   between?: number[]
   className?: string
-  cardClassName?: string
 }) {
+  const width = 60 + STEP_X * (cards.length - 1) + MARGIN * 2
+  // Room for four cards, whatever the pile holds, keeps the scale the same.
+  const height = 84 + STEP_Y * 3 + MARGIN * 2
+  const top = MARGIN + (STEP_Y * (4 - cards.length)) / 2
+  const names = cards.map(cardName)
+
   return (
-    <div
-      className={cn("flex gap-0.5", between.length > 0 && "pb-2", className)}
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      role="img"
+      aria-label={
+        names.length === 1
+          ? names[0]
+          : `A pile, from bottom to top: ${names.join(", ")}`
+      }
+      className={cn("h-24 w-auto max-w-full self-start", className)}
     >
       {cards.map((face, index) => (
-        <PlayingCard
+        <g
           key={`${face.rank}-${face.suit}`}
-          face={face}
-          className={cn(
-            between.includes(index) && "translate-y-2 opacity-60",
-            cardClassName
-          )}
-        />
+          transform={`translate(${MARGIN + index * STEP_X} ${top + index * STEP_Y}) rotate(${TILTS[index % TILTS.length]} 30 42)`}
+        >
+          <CardFace face={face} faded={between.includes(index)} />
+        </g>
       ))}
-    </div>
+    </svg>
   )
 }

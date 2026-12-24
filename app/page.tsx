@@ -1,7 +1,7 @@
 import Link from "next/link"
 
 import { Screen } from "@/components/ers/rule-pieces"
-import { CardRow } from "@/components/playing-card"
+import { CardPile } from "@/components/playing-card"
 import { SLAPS } from "@/lib/games/ers"
 import { APP_NAME } from "@/lib/site"
 
@@ -18,10 +18,10 @@ export default function Page() {
         href="/games/ers"
         className="flex flex-col gap-5 rounded-3xl bg-card p-5 text-card-foreground ring-1 ring-border transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring"
       >
-        <CardRow
+        <CardPile
           cards={SLAPS[1].example}
           between={SLAPS[1].between}
-          cardClassName="w-16"
+          className="h-36"
         />
         <span className="flex flex-col gap-1">
           <span className="text-xl font-semibold">Egyptian Rat Screw</span>
