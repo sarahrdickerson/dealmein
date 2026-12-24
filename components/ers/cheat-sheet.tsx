@@ -38,6 +38,12 @@ export function CheatSheet() {
       </section>
       <OtherRules rules={rules} />
       <Link
+        href={ersHref("/explain", rules)}
+        className={cn(buttonVariants(), "h-11")}
+      >
+        New to this? Explain it
+      </Link>
+      <Link
         href={ersHref("", rules)}
         className={cn(buttonVariants({ variant: "outline" }), "h-11")}
       >

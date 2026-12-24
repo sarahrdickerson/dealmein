@@ -187,7 +187,7 @@ export function rulesFromQuery(query: string | URLSearchParams): ErsRules {
 }
 
 export function ersHref(
-  path: "" | "/table" | "/practice" | "/sheet",
+  path: "" | "/table" | "/explain" | "/practice" | "/sheet",
   rules: ErsRules
 ) {
   const query = rulesToQuery(rules)
